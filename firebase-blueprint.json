@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A contact message submitted by a portfolio visitor for the site owner.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender full name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender reply email address",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
+        },
+        "serviceNeeded": {
+          "type": "string",
+          "description": "Requested cybersecurity or engineering service",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "estimatedInvestment": {
+          "type": "string",
+          "description": "Estimated project investment tier",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "description": "Visitor project details and message body",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read"],
+          "description": "Read status of the visitor message"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry status was last updated by the admin"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "serviceNeeded",
+        "estimatedInvestment",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SiteLockStatus": {
+      "title": "SiteLockStatus",
+      "description": "Public website lock toggle and message controlled strictly by the verified admin.",
+      "type": "object",
+      "properties": {
+        "locked": {
+          "type": "boolean",
+          "description": "Whether public access to the portfolio is temporarily locked"
+        },
+        "lockTitle": {
+          "type": "string",
+          "description": "Heading displayed on the lock screen",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lockMessage": {
+          "type": "string",
+          "description": "Message displayed to visitors when the website is locked",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the lock state was last updated"
+        }
+      },
+      "required": ["locked", "lockTitle", "lockMessage", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Publicly submittable visitor inquiries readable and manageable strictly by the verified portfolio admin."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteLockStatus" },
+      "description": "Global site lock configuration readable publicly and writable strictly by the verified admin."
+    }
+  }
+}

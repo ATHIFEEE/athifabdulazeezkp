@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'athifeeeafkp@gmail.com';
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'serviceNeeded',
+          'estimatedInvestment',
+          'message',
+          'status',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'email',
+          'serviceNeeded',
+          'estimatedInvestment',
+          'message',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.email.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$') &&
+        data.serviceNeeded is string && data.serviceNeeded.size() >= 1 && data.serviceNeeded.size() <= 80 &&
+        data.estimatedInvestment is string && data.estimatedInvestment.size() >= 1 && data.estimatedInvestment.size() <= 40 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 2000 &&
+        data.status in ['unread', 'read'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidSiteLockStatus(data) {
+      return data.keys().hasAll([
+          'locked',
+          'lockTitle',
+          'lockMessage',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'locked',
+          'lockTitle',
+          'lockMessage',
+          'updatedAt'
+        ]) &&
+        data.locked is bool &&
+        data.lockTitle is string && data.lockTitle.size() >= 1 && data.lockTitle.size() <= 100 &&
+        data.lockMessage is string && data.lockMessage.size() >= 1 && data.lockMessage.size() <= 400 &&
+        data.updatedAt is timestamp;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().keys().hasOnly([
+          'name',
+          'email',
+          'serviceNeeded',
+          'estimatedInvestment',
+          'message',
+          'status',
+          'createdAt'
+        ]) &&
+        incoming().status == 'unread' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().name == existing().name &&
+        incoming().email == existing().email &&
+        incoming().serviceNeeded == existing().serviceNeeded &&
+        incoming().estimatedInvestment == existing().estimatedInvestment &&
+        incoming().message == existing().message;
+
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'public';
+      allow list: if false;
+
+      allow create: if isAdmin() &&
+        isValidId(settingId) &&
+        settingId == 'public' &&
+        isValidSiteLockStatus(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(settingId) &&
+        settingId == 'public' &&
+        isValidSiteLockStatus(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'locked',
+          'lockTitle',
+          'lockMessage',
+          'updatedAt'
+        ]) &&
+        incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+  }
+}

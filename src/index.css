@@ -1,0 +1,521 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #040705;
+  --color-foreground: #E6F4EA;
+  --color-card: #080E0A;
+  --color-accent: #0E1812;
+  --color-border: rgba(0, 230, 118, 0.2);
+  --color-muted-foreground: #8BA395;
+  --color-primary-foreground: #030604;
+  --color-cyber: #00E676;
+  --color-cyber-soft: #69F0AE;
+
+  --font-display: "Orbitron", "Chakra Petch", sans-serif;
+  --font-pixel: "Press Start 2P", "JetBrains Mono", monospace;
+  --font-sans: "Chakra Petch", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.015em;
+  }
+}
+
+/* Hacker Terminal Typography & Gradient Utilities */
+.text-cyber-gradient {
+  background: linear-gradient(135deg, #B9F6CA 0%, #00E676 50%, #00B248 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-cyber-gradient {
+  background: linear-gradient(135deg, #69F0AE 0%, #00E676 55%, #00C853 100%);
+}
+
+/* Tactical Hacker Button Models */
+.btn-hacker-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, #69F0AE 0%, #00E676 55%, #00C853 100%);
+  color: #030604;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hacker-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn-hacker-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  background: rgba(8, 14, 10, 0.85);
+  color: #00E676;
+  border: 1px solid rgba(0, 230, 118, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hacker-outline::before,
+.btn-hacker-outline::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: #69F0AE;
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+
+.btn-hacker-outline::before {
+  top: 3px;
+  right: 3px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+.btn-hacker-outline::after {
+  bottom: 3px;
+  left: 3px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.btn-hacker-outline:hover {
+  background: rgba(0, 230, 118, 0.14);
+  border-color: #00E676;
+  color: #B9F6CA;
+}
+
+.btn-hacker-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Chamfered Cyber Octagon Portrait Frame matching Home tactical controls */
+.hacker-portrait-octagon {
+  clip-path: polygon(
+    28px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    28px 100%,
+    0 calc(100% - 28px),
+    0 28px
+  );
+}
+
+.hacker-portrait-octagon-inner {
+  clip-path: polygon(
+    26px 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% calc(100% - 26px),
+    calc(100% - 26px) 100%,
+    26px 100%,
+    0 calc(100% - 26px),
+    0 26px
+  );
+}
+
+/* Sculpted Oval Hacker Discipline Card */
+.hacker-oval-card {
+  border-radius: 120px / 90px;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.08), rgba(8, 14, 10, 0.72) 65%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 28px rgba(0, 230, 118, 0.05);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.hacker-oval-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 230, 118, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 36px rgba(0, 230, 118, 0.1),
+    0 14px 36px -14px rgba(0, 230, 118, 0.28);
+}
+
+@keyframes oval-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.hacker-oval-float {
+  animation: oval-float 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hacker-oval-float-1 {
+  animation-duration: 5.4s;
+  animation-delay: 0s;
+}
+
+.hacker-oval-float-2 {
+  animation-duration: 6.1s;
+  animation-delay: -1.8s;
+}
+
+.hacker-oval-float-3 {
+  animation-duration: 5.8s;
+  animation-delay: -3.4s;
+}
+
+.hacker-oval-float:hover {
+  animation-play-state: paused;
+  translate: 0 -4px;
+}
+
+/* Frosted Glassmorphic Toolbars & Panels */
+@keyframes toolbar-shock-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 10px, 0) scale(0.96);
+    filter: brightness(2.2) drop-shadow(0 0 18px rgba(0, 230, 118, 0.9));
+  }
+  22% {
+    opacity: 0.95;
+    transform: translate3d(7px, -3px, 0) scale(1.015);
+    filter: brightness(1.7) drop-shadow(0 0 22px rgba(105, 240, 174, 0.85));
+  }
+  44% {
+    opacity: 0.74;
+    transform: translate3d(-5px, 2px, 0) scale(0.992);
+    filter: brightness(1.4);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(3px, -1px, 0) scale(1.006);
+    filter: brightness(1.22) drop-shadow(0 0 12px rgba(0, 230, 118, 0.5));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.glass-toolbar {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(10, 22, 14, 0.52) 55%,
+    rgba(0, 230, 118, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 230, 118, 0.12),
+    0 16px 40px -16px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-toolbar:hover {
+  border-color: rgba(0, 230, 118, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(185, 246, 202, 0.34),
+    inset 0 -1px 0 rgba(0, 230, 118, 0.28),
+    0 0 28px -8px rgba(0, 230, 118, 0.42),
+    0 16px 40px -16px rgba(0, 0, 0, 0.78);
+}
+
+.toolbar-shock-enter,
+.reveal.in.glass-toolbar {
+  animation: toolbar-shock-in 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(7, 15, 10, 0.62) 60%,
+    rgba(0, 230, 118, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 48px -18px rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+/* Matrix Grid & Atmospheric Effects */
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.05);
+  }
+}
+
+.orb {
+  animation: orb-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-2 {
+  animation-duration: 24s;
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  animation-duration: 21s;
+  animation-delay: -11s;
+}
+
+@keyframes grid-pan-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+.grid-pan {
+  background-image:
+    linear-gradient(to right, rgba(0, 230, 118, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 230, 118, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-pan-move 22s linear infinite;
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 230, 118, 0.14) 50%,
+    transparent 100%
+  );
+  animation: scanline-sweep 8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ring-spin {
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 230, 118, 0.06) 0deg,
+    rgba(105, 240, 174, 0.9) 75deg,
+    rgba(0, 230, 118, 0.12) 160deg,
+    rgba(0, 230, 118, 0.7) 265deg,
+    rgba(0, 230, 118, 0.06) 360deg
+  );
+  animation: spin-slow 12s linear infinite;
+  will-change: transform;
+}
+
+/* Entrance & Scroll Reveal */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slow-motion-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.97);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-rise-slow {
+  animation: slow-motion-rise 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 9s ease-out forwards;
+}
+
+@keyframes glitch-404 {
+  0%, 88%, 100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow:
+      0 0 28px rgba(0, 255, 136, 0.5),
+      0 0 60px rgba(0, 255, 136, 0.22);
+  }
+  90% {
+    transform: translate3d(-3px, 1px, 0) skewX(-2deg);
+    text-shadow:
+      3px 0 rgba(0, 255, 136, 0.9),
+      -3px 0 rgba(16, 185, 129, 0.85);
+  }
+  92% {
+    transform: translate3d(3px, -1px, 0) skewX(2deg);
+    text-shadow:
+      -3px 0 rgba(185, 246, 202, 0.95),
+      3px 0 rgba(0, 230, 118, 0.85);
+  }
+  94% {
+    transform: translate3d(-1px, 0, 0);
+    text-shadow: 0 0 34px rgba(0, 255, 136, 0.65);
+  }
+}
+
+.animate-glitch-404 {
+  animation: glitch-404 4.2s infinite;
+  will-change: transform;
+}
+
+@keyframes outro-cycle-8s {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-outro-8s {
+  animation: outro-cycle-8s 8s linear forwards;
+  transform-origin: left center;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb,
+  .grid-pan,
+  .scanline,
+  .ring-spin,
+  .animate-rise,
+  .animate-rise-slow,
+  .animate-slow-zoom,
+  .animate-glitch-404,
+  .animate-outro-8s,
+  .toolbar-shock-enter,
+  .reveal.in.glass-toolbar,
+  .hacker-oval-float {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
